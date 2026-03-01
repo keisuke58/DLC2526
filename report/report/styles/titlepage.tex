@@ -1,0 +1,126 @@
+\fontfamily{cmbr}\selectfont  % cm bright
+\pagenumbering{Roman}
+
+\thispagestyle{empty}
+\vspace*{-2cm}
+\begin{minipage}{0.4\textwidth}
+\includegraphics[width=0.98\textwidth]{styles/irt_black}
+\end{minipage}
+\hfill
+\begin{minipage}{0.3\textwidth}
+\includegraphics[width=0.98\textwidth]{styles/luh_logo_blau_brief_print}
+\end{minipage}
+
+\vspace{2cm}     
+\begin{center}
+
+   {\large Leibniz Universit\"at Hannover}
+   
+   {\Large Institut f\"ur Regelungstechnik}
+   
+%   {\large Prof. Dr.-Ing.}
+
+   \vspace{2cm}
+   {\LARGE \subject}
+   
+   \vspace{2cm}
+   {\large \thesis}
+
+   \vspace{2cm}
+   {\large \name\\[1ex]
+          \ifIRTenglish Matriculation Number \else Matrikelnummer \fi \immatno}
+
+
+   \vfill
+
+   \begin{tabular}{ll}
+   \ifIRTenglish
+     Supervisor:    & \supervisor\\
+     First Examiner:  & \firstexam\\
+     Second Examiner: & \secondexam\\
+   \else
+     Betreuer:    & \supervisor\\
+     Erstprüfer:  & \firstexam\\
+     Zweitprüfer: & \secondexam\\
+   \fi
+   \end{tabular}
+   
+\end{center}
+
+
+\ifIRTtwoside
+  \clearpage
+  \thispagestyle{empty}
+  \mbox{ }
+\fi
+
+\clearpage   
+
+% Selbständigkeitserklärung
+
+\thispagestyle{empty}
+
+\vspace*{6cm} 
+\textbf{\name}\\
+\ifIRTenglish
+	\textbf{Matriculation Number: \immatno}
+	
+	\vspace*{2cm} I hereby confirm that I
+	\begin{itemize}
+	\item have written this report on my own,
+	\item have not used any sources or aids other than those indicated,
+	\item have marked all passages in the report which have been taken verbatim or in spirit from other sources including Large Language Models or AI-backed writing tools as such,
+  \item worked with Large Language Models or AI-backed writing tools only in a controlling manner, and
+	\item have not yet submitted the work in the same or a similar form to any examination authority.
+	\end{itemize}
+\else
+	\textbf{Matrikelnummer: \immatno}
+	
+	\vspace*{2cm} Hiermit versichere ich, dass ich
+	
+	\begin{itemize}
+	\item die Arbeit selbstständig verfasst,
+	\item keine anderen als die angegebenen Quellen und Hilfsmittel benutzt,
+	\item alle Stellen der Arbeit, die wörtlich oder sinngemäß aus anderen Quellen inklusive sogenannter Large Language Models bzw. KI-gestützten Schreibwerkzeugen übernommen wurden, als solche kenntlich gemacht,
+  \item mit Large Language Models bzw. KI-gestützten Schreibwerkzeugen nur steuernd gearbeitet und
+	\item die Arbeit in gleicher oder ähnlicher Form noch keiner Prüfungsbehörde vorgelegt habe. 
+	\end{itemize}
+\fi
+
+\vspace*{3cm}
+
+Hannover, \today
+
+\ifIRTtwoside
+  \clearpage
+  \thispagestyle{empty}
+  \mbox{ }
+\fi
+
+\clearpage
+
+\IfFileExists{tasks.pdf}
+  {
+    \includepdf{tasks.pdf}
+    \ifIRTtwoside
+      \clearpage
+      \thispagestyle{empty}
+      \mbox{ }
+    \fi
+  }{\relax}
+
+
+\fontfamily{lmr}\selectfont
+
+% ---------------------------------------------------------------------
+% Table of contents
+% ---------------------------------------------------------------------
+\tableofcontents
+
+\clearpage
+\ifthispageodd{\relax}{\clearpage\mbox{}\thispagestyle{empty}}
+
+\setcounter{page}{0}
+\pagenumbering{arabic}
+
+

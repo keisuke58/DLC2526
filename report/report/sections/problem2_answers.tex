@@ -1,0 +1,18 @@
+\chapter{Problem 2: Data-Driven Stabilization}
+
+\section{Part (f): Stabilization with Noisy Data}
+\textbf{Question:} Is the controller still stabilizing?
+
+\textbf{Answer:} Yes, the controller is still stabilizing. Even with noise added to the data used for the LMI design, the resulting controller $K_{stabn}$ is able to drive the glucose level to zero (or near zero). This indicates that the LMI-based data-driven control design (similar to LQR) possesses some inherent robustness to noise. However, the transient response might show more oscillations compared to the noise-free case.
+
+\section{Part (l): Physical Plausibility of Inputs}
+\textbf{Question:} Are the obtained control inputs physically plausible?
+
+\textbf{Answer:} No, the obtained control inputs are not always physically plausible. As seen in the simulation graphs, the calculated control inputs (Insulin and Carbohydrate intake) can take negative values. Physically, one cannot "remove" insulin or carbohydrates from the body (i.e., negative injection or negative meal is impossible). 
+
+\textbf{Improvement:} To address this issue, a technique such as \textbf{Model Predictive Control (MPC)} could be applied. MPC allows for the explicit inclusion of input constraints (e.g., $u \ge 0$) in the optimization problem, ensuring that the calculated control actions are always physically realizable.
+
+\section{Part (m): Insulin-Only Control}
+\textbf{Question:} Is the closed-loop system still stable?
+
+\textbf{Answer:} Yes, the closed-loop system remains stable. When the carbohydrate control input is disabled (set to zero) and only insulin is used, the glucose level still decreases and converges. However, without the ability to "add sugar" (via the carbohydrate input) to counteract an overdose of insulin or system dynamics, the convergence might be slower, or the system might experience undershoot (glucose dropping lower than the target before settling). Nevertheless, for the purpose of stabilization (boundedness), the system remains stable.

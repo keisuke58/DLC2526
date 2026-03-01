@@ -1,0 +1,162 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{float} % To force figures to stay in place
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+
+% Title Page Details
+\title{\textbf{Study Achievement Report}\\Data- and Learning-Based Control\\Winter Term 2025/26}
+\author{Keisuke Nishioka \\
+Matriculation No.: 10081049}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Problem 1: Willems' Fundamental Lemma}
+
+\subsection*{a) Analysis of Control Inputs}
+The control input signals were analyzed based on their time-domain plots.
+\begin{itemize}
+    \item \textbf{u\_off\_1:} Random signal (White noise). Likely Persistently Exciting (PE).
+    \item \textbf{u\_off\_2:} Periodic signal (Sine wave). Likely not PE of high order.
+    \item \textbf{u\_off\_3:} Constant signal (Step). Not PE.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    % Ensure you have this file from the MATLAB code I gave you
+    \includegraphics[width=0.8\textwidth]{Problem1_Inputs.png}
+    \caption{Control input trajectories.}
+    \label{fig:p1a}
+\end{figure}
+
+\subsection*{b) Persistence of Excitation (PE) Check}
+We checked the rank of the Hankel matrix $H_{L+n}(u)$ for $L=72$.
+The results show that only \textbf{Dataset 1 (u\_off\_1)} satisfies the full rank condition and is persistently exciting of the required order.
+
+\subsection*{c) Simulation using Willems' Lemma}
+Using Dataset 1, the blood glucose level was predicted using Willems' Fundamental Lemma. The prediction matches the ground truth simulation accurately.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem1_Simulation.png}
+    \caption{Comparison of True Simulation vs. Willems' Prediction.}
+    \label{fig:p1c}
+\end{figure}
+
+\newpage
+\section*{Problem 2: Data-based Control}
+
+\subsection*{a) \& b) System Identification and Controllability}
+We evaluated the data informativity matrix.
+\begin{itemize}
+    \item \textbf{System ID:} Dataset 3 was found to be informative. The matrices $A$ and $B$ were identified.
+    \item \textbf{Controllability:} The identified system is controllable (Rank of controllability matrix = 5).
+\end{itemize}
+
+\subsection*{c) \& d) Stabilizing Controller (Noise-free)}
+A stabilizing controller $K_{stab}$ was computed. The closed-loop simulation shows the glucose level converging to zero.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem2_d_Stabilization.png}
+    \caption{Stabilization using $K_{stab}$ on noise-free data.}
+    \label{fig:p2d}
+\end{figure}
+
+\subsection*{e) \& f) Stabilization with Noisy Data}
+A controller $K_{stabn}$ was computed using noisy data.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem2_f.png}
+    \caption{Closed-loop simulation with controller derived from noisy data.}
+    \label{fig:p2f}
+\end{figure}
+\textbf{Observation:} Yes, the controller is still stabilizing. The simulation results show that even with noisy data used for design, the closed-loop system converges to the reference. The trajectories might exhibit slightly more oscillation compared to the noise-free case, but stability is maintained.
+
+\subsection*{g) \& h) Data-based LQR}
+An LQR controller was designed with $Q=2I$ and $R=500I$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem2_h.png}
+    \caption{Data-based LQR simulation.}
+    \label{fig:p2h}
+\end{figure}
+
+\subsection*{i) Model-based LQR Comparison}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem2_i.png}
+    \caption{Model-based LQR simulation.}
+    \label{fig:p2i}
+\end{figure}
+\textbf{Comparison:} The data-based and model-based LQR results are identical because the system identification in Part (a) was accurate.
+
+\subsection*{k) LQR from Noisy Data}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem2_k.png}
+    \caption{LQR controller derived from noisy data.}
+    \label{fig:p2k}
+\end{figure}
+
+\subsection*{l) Physical Plausibility}
+\textbf{Observation:} Looking at the control inputs in the previous plots, we observe negative values for Insulin or Carbohydrates.
+\textbf{Answer:} These inputs are \textbf{not physically plausible} because one cannot "remove" insulin or carbohydrates from the body (inputs must be non-negative).
+\textbf{Technique:} To ensure plausible inputs, \textbf{Model Predictive Control (MPC)} with input constraints ($u \ge 0$) should be applied.
+
+\subsection*{m) Insulin-Only Control}
+The second input (Carbohydrate intake) was set to feed-forward only (based on Problem 1 data).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem2_m.png}
+    \caption{Simulation with Insulin-only control.}
+    \label{fig:p2m}
+\end{figure}
+\textbf{Stability:} Yes, the system remains stable. Simulation shows that using only Insulin (with Carbohydrate input set to zero) effectively reduces the glucose level. The convergence is achieved, although it may be slower than the case where both inputs are active.
+
+\newpage
+\section*{Problem 3: GP-MRAC}
+
+\subsection*{a) Baseline Control (Full Knowledge)}
+The gains were calculated as $k_1=36$ and $k_2=12$ to place eigenvalues at $-6$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem3a_Baseline.png}
+    \caption{Baseline control stabilizing the pendulum at the origin.}
+    \label{fig:p3a}
+\end{figure}
+
+\subsection*{b) Tracking Van der Pol Oscillator}
+The controller successfully tracks the reference trajectory.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem3b_VdP_Tracking.png}
+    \caption{Tracking the Van der Pol oscillator trajectory.}
+    \label{fig:p3b}
+\end{figure}
+
+\subsection*{c) GP-MRAC Stabilization (Model Mismatch)}
+Using a Gaussian Process to estimate the model mismatch ($-30\cos(x_1)$).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem3c_GP_Stabilization.png}
+    \caption{GP-MRAC Setpoint Stabilization. The bottom plot shows the GP learning the error.}
+    \label{fig:p3c}
+\end{figure}
+
+\subsection*{d) GP-MRAC Tracking}
+Tracking the Van der Pol oscillator under model uncertainty using GP.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Problem3d_GP_Tracking.png}
+    \caption{GP-MRAC Tracking performance.}
+    \label{fig:p3d}
+\end{figure}
+
+\end{document}

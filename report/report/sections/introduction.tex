@@ -1,0 +1,111 @@
+% ---------------------------------------------------------------------
+\ifIRTenglish
+\chapter{Introduction}
+\else
+\chapter{Einleitung}
+\fi
+% ---------------------------------------------------------------------
+
+
+\ifIRTenglish
+
+	Start of a new chapter.
+	
+	\section{A new section}
+	
+	\begin{subequations}\label{eq:statespace}
+	\begin{align}\label{eq:system}
+	\dot{\xv}(t) &= \Am\,\xv(t) \\
+	      \yv(t) &= \begin{pmatrix} \sqrt{2x_1+2} +x_2^2 \\ x_1x_2  \end{pmatrix}
+	\end{align}
+	\end{subequations}
+	
+	A reference is added like \cite{Valcher1999}. \textbf{Attention:} The template uses \verb|biber| instead of \verb|bibtex|. as a backend for bibliography management. This must be configured as the standard bibliography tool in the \LaTeX editor or taken into account when the bibliography tool is launched manually.
+	
+	Given a state space representation in eq. (\ref{eq:statespace}), the system dynamics are described by the differential equation (\ref{eq:system}). 
+	
+	\nocite{TuranFer2022}  % this one only shows up in the bibliography Verzeichnis
+	
+  \vspace{1ex}
+	\begin{figure}[ht]
+	\begin{center}
+	\input{figures/flowchart.pdf_tex}
+  \vspace{-1ex}
+	\caption{Ein Blockschaltbild\label{fig:bsb}}
+	\end{center}
+	\end{figure}
+	
+	\figurename~\ref{fig:bsb} shows a flowchart of the system.
+
+  Listings of programs are to be included in the appendix \ref{Sec:Listings}. For important details of implementations, individual short sections of the programs can also be shown in the text. The \verb|lstlisting| environment can be used for this purpose. This is already suitably preconfigured. MATLAB is set as the language, which can be changed to C++ with \verb|\lstset{language=C++}|, for example. Here is an example:
+
+  \begin{lstlisting}
+  function [y,t,x] = simulate (sys, t, ut, x0)
+    [y,t,x] = lsim (sys, ut(t), t, x0)
+  end
+  \end{lstlisting}
+
+\else
+
+	Beginn eines neuen Kapitels.
+	
+	\section{Ein neuer Abschnitt}
+	
+	\begin{subequations}\label{eq:statespace}
+	\begin{align}\label{eq:system}
+	\dot{\xv}(t) &= \Am\,\xv(t) \\
+	      \yv(t) &= \begin{pmatrix} \sqrt{2x_1+2} +x_2^2 \\ x_1x_2  \end{pmatrix}
+	\end{align}
+	\end{subequations}
+	
+	Eine Literaturstelle wird mit \cite{Valcher1999} hinzugefügt. \textbf{Achtung:} Die Vorlagen des IRT für die Ausarbeitung nutzen \verb|biber| statt \verb|bibtex| als Backend für die Literaturverwaltung. Dieses muss im \LaTeX-Editor als Standard-Bibliography-Tool konfiguriert werden oder bei manuellem Aufruf des Bibliography-Tools berücksichtigt werden.
+	
+	In Gl. (\ref{eq:statespace}) ist eine Zustandsraumdarstellung gegeben deren Dynamik der Vektordifferentialgleicung (\ref{eq:system}) genügt. 
+	
+	\nocite{TuranFer2022}  % wird nur im Literaturverzeichnis angezeigt, ohne Referenz
+	
+  \vspace{1ex}
+	\begin{figure}[ht]
+	\begin{center}
+	\input{figures/flowchart.pdf_tex}
+  \vspace{-1ex}
+	\caption{Ein Blockschaltbild\label{fig:bsb}}
+	\end{center}
+	\end{figure}
+	
+	\figurename~\ref{fig:bsb} stellt das Blockschaltbild des Systems dar.
+
+  Listings von Programmen sind im Anhang  \ref{Sec:Listings} einzufügen. Für wichtige Details von Implementierungen können auch im Text einzelne kurze Abschnitte der Programme gezeigt werden. Hierzu kann die \verb|lstlisting|-Umgebung genutzt werden. Diese ist bereits passend vorkonfiguriert. Als Sprache ist MATLAB eingestellt, die z.b. mit \verb|\lstset{language=C++}| auf C++ umgestellt werden kann. Hier ein Beispiel:
+  
+  \begin{lstlisting}
+  function [y,t,x] = simulate (sys, t, ut, x0)
+    [y,t,x] = lsim (sys, ut(t), t, x0)
+  end
+  \end{lstlisting}
+
+\fi
+
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.

@@ -1,0 +1,42 @@
+% ---------------------------------------------------------------------
+\ifIRTenglish
+\chapter{Listings of Design and Simulation Functions}
+File \verb!simulate.m!:
+\else
+\chapter{Listings von Entwurfs- und Simulationsfunktionen}
+Datei \verb!simulate.m!:
+\fi
+% ---------------------------------------------------------------------
+
+\label{Sec:Listings}
+
+% ----------------------------------------------------------------------
+% Using the listing package which is already configured to meet most
+% requirements. The configured language is Matlab. It can be changed,
+% e.g., to C++ by
+% \lstset{language=C++}
+% Also consider other configurations provided by the listing package
+% ----------------------------------------------------------------------
+
+\begin{lstlisting}
+function [y,t,x] = simulate (sys, t, ut, x0)
+
+  % System simulation
+  [y,t,x] = lsim (sys, ut(t), t, x0)
+
+  % Plot results
+  figure (1)
+  clf ();
+
+  subplot (2,1,1);
+  plot (t, ut(t));
+  xlabel ('t in s');
+  ylabel ('u(t)');
+
+  subplot (2,1,2);
+  plot (t, x);
+  xlabel ('t in s');
+  ylabel ('x(t)');
+  
+end
+\end{lstlisting}

@@ -1,0 +1,93 @@
+\documentclass[10pt]{scrartcl}
+
+%\usepackage[]{styles/tasks}			   	% Deutsche Version
+\usepackage[english]{styles/tasks}		% English version
+% Other options:    norotis: use Helvetica instead of Rotis
+%                   draft:   draft watermark
+
+\kopf{}
+\datum{\today}
+
+\begin{document}
+
+% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+%  individual entries start here
+% <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+%  Thesis and student
+\def\name{GivenName Name}
+\def\immatno{1234567}
+\def\thesis{Bachelorthesis}
+\def\subject{Project Title}
+
+\begin{center}{
+\textbf{\thesis}
+
+for \textbf{\name}, \ifIRTenglish matriculation number \else Matrikelnummer \fi \immatno
+
+\vspace{1ex}
+\textbf{\large \subject}
+}\end{center}
+
+
+% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+%  General problem
+
+\subsubsection*{\ifIRTenglish Introduction and Motivation \else Einleitung und Motivation \fi}
+
+Some remarks why this thesis is of such importance ...
+
+... as shown in \cite{Moreno2000} ...
+
+
+% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+%  Tasks
+
+\subsubsection*{\ifIRTenglish Tasks \else Aufgaben \fi}
+
+This has to be done ...
+
+The thesis can be divided into the following working packages:
+
+\begin{itemize}\itemsep0ex
+
+\item Step 1
+
+\item Step 2
+
+\end{itemize}
+
+% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+%  References
+
+\AtNextBibliography{\footnotesize\itemsep0ex}
+\printbibliography
+
+
+% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+%  Supervisor
+\subsubsection*{\ifIRTenglish Supervisor \else Betreuer \fi}
+
+\begin{tabbing}
+Supervisor 1 \hspace{1em}\= phone +49-511-762-XXXX, e-mail XXXXX@irt.uni-hannover.de\\
+Supervisor 2             \> phone +49-511-762-XXXX, e-mail XXXXX@irt.uni-hannover.de
+\end{tabbing} 
+% <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+%  individual entries end here
+% <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+%  Unterschrift Prof
+\vfill
+\begin{flushright}
+(Prof. Dr.-Ing. XXXXXXXXXXXXXXXXXX)
+\end{flushright}
+
+%%%% ---------------------------------------------------------
+\end{document}
+

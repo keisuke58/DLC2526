@@ -1,0 +1,111 @@
+\newif\ifIRTenglish\IRTenglishfalse
+\DeclareOption{english}{\IRTenglishtrue}
+\newif\ifIRT@draft\IRT@draftfalse
+\DeclareOption{draft}{\IRT@drafttrue}
+\newif\ifIRT@rotis\IRT@rotistrue
+\DeclareOption{norotis}{\IRT@rotisfalse}
+\ProcessOptions
+
+\ifIRTenglish
+  \usepackage[ngerman,english]{babel}
+\else
+  \usepackage[english,ngerman]{babel}
+\fi
+\usepackage[T1]{fontenc}
+\renewcommand{\encodingdefault}{T1}
+\ifIRT@rotis
+  \usepackage[light]{RotisSansSerifStd}
+  \renewcommand{\familydefault}{RotisSansSerifStd-\RotisSansSerifStd@figurealign\RotisSansSerifStd@figurestyle}
+\else
+  \usepackage{lmodern}
+  \renewcommand{\familydefault}{lmss}
+\fi
+\renewcommand{\textsc}{\relax}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,xcolor}
+\usepackage{amsmath}
+\usepackage[official,right]{eurosym}\def\Euro{\euro{}}
+\usepackage[bookmarks=false,pdfpagemode=UseNone]{hyperref}
+\usepackage[absolute]{textpos}
+\usepackage{fancyhdr}
+\usepackage{calc}
+
+\ifIRT@draft
+  \usepackage{draftwatermark}
+  \ifIRTenglish
+      \SetWatermarkText{\textbf{DRAFT}}
+  \else
+      \SetWatermarkText{\textbf{ENTWURF}}
+  \fi
+  \SetWatermarkAngle{55}
+  \SetWatermarkLightness{0.9}
+\fi
+
+\def\irtlogofile{styles/irt_black}
+\def\luhbrieflogo{styles/luh_logo_blau_brief_print}
+
+\definecolor{luhblue}{RGB} {0,80,155}
+\definecolor{luhgreen}{RGB}{200,211,23}
+\definecolor{luhgray}{RGB}{153,153,153}
+\definecolor{luhgray10}{RGB}{230,230,230}
+\definecolor{luhgray20}{RGB}{204,204,204}
+\definecolor{luhgray40}{RGB}{153,153,153}
+\colorlet{dgreen}{luhgreen!70!black}
+\colorlet{dblue}{luhblue!70!black}
+\colorlet{lblue}{luhblue!70!luhgreen}
+\definecolor{dred}{rgb}{0.6,0.2,0.2}
+\hypersetup{colorlinks=true,
+            linkcolor=luhgray!60!black,
+            anchorcolor=luhgray!60!black,
+            menucolor=luhgray!60!black,
+            citecolor=luhgray!60!black,
+            filecolor=dred,
+            runcolor=dred,
+            urlcolor=lblue}
+
+\newlength{\titoffset}\titoffset3cm
+
+% Vereinbarungen
+\newcommand{\fon}{+49-511-762-4512}
+\newcommand{\fax}{+49-511-762-4536}
+\newcommand{\email}{office@irt.uni-hannover.de}
+\newcommand{\irt}{Institute of Automatic Control}
+\newcommand{\prof}{Prof. Dr.-Ing. Matthias Müller}
+
+% Packages und Seitenformat
+\usepackage[includeheadfoot,a4paper,textwidth=160mm,head=6mm,
+            headsep=8mm,top=13.4mm,foot=8mm,height=278mm]{geometry}
+\parindent0mm
+\parskip0.6ex
+\pagestyle{myheadings}
+
+% Kommandos für Kopf und Datum
+\def\kopf#1{\def\header{#1}}
+\def\datum#1{\def\heute {#1}}
+\kopf{}
+\datum{}
+
+\usepackage[style=alphabetic,backend=biber,sorting=none,bibencoding=auto,doi=false,url=false,isbn=false,abbreviate=true,maxbibnames=99]{biblatex}
+\addbibresource{bibliography/references.bib}
+\defbibheading{bibliography}[\bibname]{\subsubsection*{\ifIRTenglish References \else Literatur \fi}}
+
+\AtBeginDocument{
+    \begin{textblock*}{100mm}(1in+\oddsidemargin-1mm,14mm-\parskip)
+    \includegraphics[width=70mm]{\irtlogofile}%
+    \end{textblock*}%
+    \begin{textblock*}{60mm}(143.5mm,7.5mm-\parskip)%
+    \includegraphics[width=\hsize]{\luhbrieflogo}
+    \end{textblock*}%
+    \begin{textblock*}{38mm}(164.3mm,26mm-\parskip)%
+        \fontsize{8pt}{10pt}\selectfont 
+        \irt\\
+        \prof\par
+      \ifx\heute\@empty\else Hannover, \heute\fi
+    \end{textblock*}%
+    \vspace*{3mm}
+    \markboth{\header}{\header}
+    \thispagestyle{fancy}\par\vspace{4mm}
+      \lhead{}\rhead{}\chead{}\renewcommand{\headrulewidth}{0.pt}\renewcommand{\footrulewidth}{0.4pt}\cfoot{
+          \fontsize{8pt}{10pt}\selectfont 
+          Appelstr. 11, D-30167 Hannover\hfill Tel.: \fon, Fax.: \fax\hfill E-Mail: \email}
+}

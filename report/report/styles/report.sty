@@ -1,0 +1,247 @@
+% ------------------------------------------------------------------
+%
+%  Used packages and macros
+%
+% ------------------------------------------------------------------
+
+\newif\ifIRTenglish      \IRTenglishfalse
+\newif\ifIRTtwoside      \IRTtwosidefalse
+\if@twoside\IRTtwosidetrue\fi
+
+\DeclareOption{english}{\IRTenglishtrue}
+\ProcessOptions
+
+% language
+\ifIRTenglish
+  \usepackage[ngerman,english]{babel}
+\else
+  \usepackage[english,ngerman]{babel}
+\fi
+
+% ---------------------------------------------------------------------
+% Page layout
+% ---------------------------------------------------------------------
+\usepackage[a4paper,
+            inner=3.5cm, outer=2.5cm,
+            textheight=24cm,
+            headsep=1cm,
+            top=3cm,
+            headheight=14.5pt]{geometry}
+
+
+% ---------------------------------------------------------------------
+% paragraph spacing
+% ---------------------------------------------------------------------
+\parindent0mm
+\parskip1ex
+\linespread{1.03}
+
+
+% ---------------------------------------------------------------------
+% headings and footer
+% ---------------------------------------------------------------------
+\usepackage[automark]{scrlayer-scrpage}
+\pagestyle{scrheadings}
+\clearscrheadfoot
+\KOMAoptions{headsepline=true}
+\renewcommand{\pagemark}{\textsf{\thepage}}
+\lohead{\leftmark}\rohead[]{\pagemark}             
+\rehead{\rightmark}\lehead[]{\pagemark}           
+\raggedbottom
+
+% ---------------------------------------------------------------------
+% fonts and formatting
+% ---------------------------------------------------------------------
+\setkomafont{pageheadfoot}{\sffamily}
+\renewcommand\bfdefault{b}
+
+% ---------------------------------------------------------------------
+% Subcaption for subfigures
+% ---------------------------------------------------------------------
+\usepackage{subcaption} % for subfigure environment
+\captionsetup{font=small}		% 8pt in captions (which is footnotesize in 10pt docs)
+\captionsetup{labelfont=bf}		% Bold font for labels
+
+% ---------------------------------------------------------------------
+%  packages
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc} 
+\usepackage{lmodern}
+\usepackage{makeidx}
+\usepackage{amsmath,amsbsy,amsthm,amssymb,amsfonts,listings}
+\usepackage{xcolor,colortbl,tabularx,ifpdf,pdfpages}
+\usepackage{graphicx}
+\ifpdf
+  \DeclareGraphicsExtensions{.pdf,.jpg,.png,.ps,.eps}
+\else
+  \DeclareGraphicsExtensions{.eps,.ps,.png,.jpg,.pdf}
+\fi
+\graphicspath{{./figures/},{./}}
+
+% ---------------------------------------------------------------------
+%  listings (Matlab is default)
+% ---------------------------------------------------------------------
+\lstset{
+    basicstyle=\fontsize{8}{8}\selectfont\ttfamily,
+    keywordstyle=\color{blue},
+    identifierstyle=\color{black},
+    commentstyle=\color{gray},
+    stringstyle=\color{orange},
+    showstringspaces=false,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\fontsize{6}{6}\selectfont\ttfamily\color{gray},
+    breaklines=true,
+    frame=none,
+    xleftmargin=5ex,
+    xrightmargin=0ex,
+    language=Matlab,
+}
+
+% ---------------------------------------------------------------------
+%  biblatex
+% ---------------------------------------------------------------------
+\usepackage[style=alphabetic,doi=true,maxbibnames=99,backend=biber]{biblatex}
+\addbibresource{bibliography/references.bib}
+\defbibheading{bibliography}[\bibname]{}
+
+\usepackage{csquotes} % Recommended package with babel/polyglossia 
+
+% ---------------------------------------------------------------------
+%  hyperref package
+% ---------------------------------------------------------------------
+\ifpdf
+  \usepackage{hyperref}
+\else
+  \usepackage[hypertex]{hyperref}
+\fi
+\definecolor{luhblue}{RGB} {0,80,155}
+\definecolor{luhgreen}{RGB}{200,211,23}
+\definecolor{luhgray}{RGB}{153,153,153}
+\definecolor{luhgray10}{RGB}{230,230,230}
+\definecolor{luhgray20}{RGB}{204,204,204}
+\definecolor{luhgray40}{RGB}{153,153,153}
+\colorlet{dgreen}{luhgreen!70!black}
+\colorlet{dblue}{luhblue!70!black}
+\colorlet{lblue}{luhblue!70!luhgreen}
+\definecolor{dred}{rgb}{0.6,0.2,0.2}
+\hypersetup{colorlinks=true,
+            linkcolor=luhgray!60!black,
+            anchorcolor=luhgray!60!black,
+            menucolor=luhgray!60!black,
+            citecolor=luhgray!60!black,
+            filecolor=dred,
+            runcolor=dred,
+            urlcolor=lblue}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  bold vectors and matrices
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\myvec{\boldsymbol}                         
+\def\nullv{ {\myvec 0} }
+\def\einsv{ {\myvec 1} }
+\def\xv{ {\myvec x} }
+\def\xdv{ \hat{\myvec x}   }            % x-Dach
+\def\xtv{ \tilde{\myvec x} }            % x-Tilde
+\def\xsv{ {\myvec x}^\ast }            % x-Stern
+\def\av{ {\myvec a} }
+\def\bv{ {\myvec b} }
+\def\cv{ {\myvec c} }
+\def\ev{ {\myvec e} }
+\def\epsv{ {\myvec e} }
+\def\fv{ {\myvec f} }
+\def\gv{ {\myvec g} }
+\def\hv{ {\myvec h} }
+\def\kv{ {\myvec k} }
+\def\mv{ {\myvec m} }
+\def\yv{ {\myvec y} }
+\def\zv{ {\myvec z} }
+\def\rv{ {\myvec r} }
+\def\uv{ {\myvec u} }
+\def\ov{ {\myvec o} }
+\def\pv{ {\myvec p} }
+\def\qv{ {\myvec q} }
+\def\tv{ {\myvec t} }
+\def\sv{ {\myvec s} }
+\def\vv{ {\myvec v} }
+\def\wv{ {\myvec w} }
+\def\Xv{ {\myvec X} }
+\def\bvt{ {\widetilde{\bv}} }
+\def\cvt{ {\widetilde{\cv}} }
+\def\hvt{ {\widetilde{\hv}} }
+\def\kvt{ {\widetilde{\kv}} }
+\def\xvt{ {\widetilde{\xv}} }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%        M A T R I Z E N            %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\mymat{\myvec} % Matrizen wie Vektoren
+\def\nullmat{ {\mymat 0} }
+\def\Am{ {\mymat A} }
+\def\Atm{ \tilde{\mymat A} }
+\def\Bm{ {\mymat B} }
+\def\Cm{ {\mymat C} }
+\def\Dm{ {\mymat D} }
+\def\Em{ {\mymat E} }
+\def\Fm{ {\mymat F} }
+\def\Gm{ {\mymat G} }
+\def\Hm{ {\mymat H} }
+% \Im is imaginary part
+\def\Imat{ {\mymat I} }
+\def\Jm{ {\mymat J} }
+\def\Km{ {\mymat K} }
+\def\Lm{ {\mymat L} }
+\def\Mm{ {\mymat M} }
+\def\Nm{ {\mymat N} }
+\def\Om{ {\mymat O} }
+\def\Pm{ {\mymat P} }
+\def\Phim{ {\mymat \Phi} }
+\def\Qm{ {\mymat Q} }
+\def\Rm{ {\mymat R} }
+\def\Sm{ {\mymat S} }
+\def\Tm{ {\mymat T} }
+\def\Um{ {\mymat U} }
+\def\Vm{ {\mymat V} }
+\def\Wm{ {\mymat W} }
+\def\Xm{ {\mymat X} }
+\def\Ym{ {\mymat Y} }
+\def\Zm{ {\mymat Z} }
+\def\identitymat{\Em}
+\def\Amt{ {\widetilde{\Am}} }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Fette Griechische Buchstaben %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\bldgreek#1{{\boldsymbol{#1}}}
+\def\alphav{ \bldgreek{\alpha} }
+\def\betav{ \bldgreek{\beta} }
+\def\gammav{ \bldgreek{\gamma} }
+\def\deltav{ \bldgreek{\delta} }
+\def\epsilonv{ \bldgreek{\epsilon} }
+\def\varepsilonv{ \bldgreek{\varepsilon} }
+\def\zetav{ \bldgreek{\zeta} }
+\def\etav{ \bldgreek{\eta} }
+\def\thetav{ \bldgreek{\theta} }
+\def\varthetav{ \bldgreek{\vartheta} }
+\def\iotav{ \bldgreek{\iota} }
+\def\kappav{ \bldgreek{\kappa} }
+\def\lambdav{ \bldgreek{\lambda} }
+\def\muv{ \bldgreek{\mu} }
+\def\nuv{ \bldgreek{\nu} }
+\def\xiv{ \bldgreek{\xi} }
+\def\piv{ \bldgreek{\pi} }
+\def\varpiv{ \bldgreek{\varpi} }
+\def\rhov{ \bldgreek{\rho} }
+\def\varrhov{ \bldgreek{\varrho} }
+\def\sigmav{ \bldgreek{\sigma} }
+\def\varsigmav{ \bldgreek{\varsigma} }
+\def\tauv{ \bldgreek{\tau} }
+\def\upsilonv{ \bldgreek{\upsilon} }
+\def\phiv{ \bldgreek{\phi} }
+\def\Phiv{ \bldgreek{\Phi} }
+\def\varphiv{ \bldgreek{\varphi} }
+\def\chiv{ \bldgreek{\chi} }
+\def\psiv{ \bldgreek{\psi} }
+\def\Psiv{ \bldgreek{\Psi} }
+\def\omegav{ \bldgreek{\omega} }
+\def\Sigmav{ \bldgreek{\Sigma} }
+

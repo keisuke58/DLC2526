@@ -1,0 +1,62 @@
+#!/bin/bash
+ 
+# Script for exporting a svg graphic into pstex/pdftex via inkscape.
+ 
+if [ $# -lt 1  ]
+then
+  echo
+  echo ' sv2tex rel/path/to/file/svg-file [font-size] [eps-export]'
+  echo
+  echo '   svg-file:          svg-file basename without extension'
+  echo '   rel/path/to/file   path of the file relative to the main tex-file'
+  echo '   font-size          desired font-size (default 10)'
+  echo '   eps-export         1 if an eps file shall be generated, too (default 0),'
+  echo '                      2 if only an eps file shall be generated.'
+  echo '                      If no eps-export is chosen, pdf uses multi-pages.'
+  echo
+  echo ' The script has to be invoked from the directory with the main tex-file'
+  echo
+  exit
+fi
+
+BASE=$(basename $1)
+BPATHS=${1%/*}
+if [ $BPATHS = $BASE ]
+then
+  BPATH=$BASE;
+else
+  BPATH=$BPATHS/$BASE
+fi
+
+FS=10
+if [ $# -ge 2  ]
+then
+  FS=$2
+fi
+
+TYPE=pdf
+DOPS=0
+if [ $# -ge 3  ]
+then
+  TYPE=eps
+  DOPS=$3
+fi
+TEXEXT=$TYPE"_tex"
+
+# the inkscape call 
+inkscape $BPATH.svg --export-type=$TYPE --export-latex --export-filename=$BPATH.$TYPE 
+
+# omit the pdf-extension and use full relative path
+sed s!"$BASE.$TYPE"!"$BPATH"!g "$BPATH.$TEXEXT" > "$BPATH.tex"
+rm "$BPATH.$TEXEXT"
+
+if [ $DOPS -eq 1 ]
+then
+  # pdf-export and eps-export: generate pdf from eps
+  ps2pdf -DEPSCrop $BPATH.eps $BPATH.pdf
+fi
+
+sed -i s/"begingroup"/"begingroup\\\fontsize\{$FS\}\{$FS\}\\\selectfont"/ $BPATH.tex
+ 
+exit
+
